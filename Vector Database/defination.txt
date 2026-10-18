@@ -1,0 +1,8 @@
+Vector Database : Numerical represenation of the complete data such as text, images, sounds and other i.e. Embeddings .
+                So with in the Vector Databases texts are generaylly get searched -  based on the semantic similarity .
+
+- It allows storage, indexing, data handling, semantic search (Useful for AI)
+
+Commonly usd for : 
+    Recomendation system (Facebook, Netflix, youtube)
+    Semantic Search (Use with AI)

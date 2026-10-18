@@ -1,0 +1,42 @@
+middleware  : ("middleware" is an arguemt inside "create_agent()")
+================
+    - ModelRetryMiddleware, ToolRetryMiddleware, SubAgentMiddleware, FilesystemMiddleware(backend=StateBackend()),SummarizationMiddleware
+    - HumanInTheLoopMiddleware( interrupt_on={ "<function_name>": True, "<function_name>": False } )
+    - Define any function with " @before_model  ", "@after_model ", "@wrap_model_call" , "@before_agent",  "@after_agent"
+       e.g.: 
+        @before_model                @after_model fun()                        @wrap_model_call                   @before_agent               @after_agent                    
+        def before_model_fun()       def after_model_fun()                     def wrap_model_fun()               def before_agent_fun()       def after_agent_fun()
+
+
+FilesystemMiddleware : 
+=========================
+agent = create_agent(
+    model="openai:gpt-5.5",
+    tools=[search],
+    middleware=[FilesystemMiddleware(backend=StateBackend())],
+)
+
+
+agent = create_agent(
+    model="openai:gpt-5.5",
+    tools=[search],
+    middleware=[
+        ModelRetryMiddleware(max_retries=3),
+        ToolRetryMiddleware(max_retries=2),
+    ],
+)
+
+
+@before_model , @after_model fun() ,@before_agent, @after_agent,  @wrap_model_call, @dynamic_prompt fun(): 
+==========================================================================================
+agent = create_agent(
+    model="openai:gpt-5.5",
+    tools=[search],
+    middleware=[
+        before_model_fun,
+        after_model_fun,
+        before_agent_fun,
+        after_agent_fun,
+        wrap_model_fun 
+    ],
+)

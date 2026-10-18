@@ -1,0 +1,46 @@
+@wrap_model_call :
+    when agent's mdel, tools  needs to chnage or update while running.
+
+@dynamic_prompt : when we need to return dynamic prompt as per the criteria
+
+@before_agent, @before_model, @after_agent, @after_model : 
+    when we need to chnage the agent's state / memory while running. (delete / trim / chnage a message)
+
+@tool : when we don't need to change any state, proceed with what ever value it has present
+
+
+=======================================
+
+@wrap_model_call
+def fun_wrap_model(request : ModelRequest, andler: Callable[[ModelRequest], ModelResponse])-> ModelResponse:
+
+agent= create_agent(
+    middleware = [fun_wrap_model]
+)
+#################
+@dynamic_prompt
+def user_language_prompt(request: ModelRequest,handler: Callable[[ModelRequest], ModelResponse]) -> ModelResponse:
+
+agent= create_agent(
+    middleware = [user_language_prompt]
+)
+
+################
+@before_agent
+def trim_messages(state: AgentState, runtime: Runtime) 
+
+
+agent= create_agent(
+    middleware = [trim_messages]
+)
+
+#################
+@tool
+def func(runtime : ToolRuntime, var1, var2,...,var_n) :
+
+agent= create_agent(
+    tools = [func]
+)
+
+
+

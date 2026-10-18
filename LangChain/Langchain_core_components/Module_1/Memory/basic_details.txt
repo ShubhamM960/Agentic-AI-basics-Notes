@@ -1,0 +1,4 @@
+short-term memory : checkpointer 
+
+long term memory : Vector store
+

@@ -1,0 +1,74 @@
+# RAG : Retrival Augumented Generation
+- RAG is a form of grounding ,helps AI agents to find relevant information from external knowledge sources like company documents, databases, or files, and then uses what it found to generate a more accurate and personalized response .
+  processes documents, load them, split them into chunks, convert each chunk into an embedding (a list of numbers representing meaning), and store those embeddings in a vector database. 
+- The retrieval side handles questions- convert the question into an embedding, search the vector database for closest matches, then feed those matching chunks to the AI for a grounded answer.
+
+
+#RAG PROCESS END TO END  : 
+    - Load the document.
+    - Splitter convert it into chunks. Each chunks converts to embedding with a model.
+    - organize the embeddings with the help of indexing.
+    - Stores the organize embedding into Vector Database
+    
+
+    - User asked a query .
+    - The query converts into embeddings and use the same model for embeddings that used earlier . Different model for Document embedding and query embeddings can creat confusion and may generate wrong response.
+    - based on the query , Search the information from the  "vector DB or knowledge store" 
+    - retrive the informations that matches the query . 
+    - Retrived information and query  send to LLM 
+    - LLM combines the query and retrive infromation and generate a response 
+
+
+
+########################
+There are multiple RAG strategy : 
+    Embeddings : using provider embeddings directly and search the content 
+    Indexing   : Organise the knowledge or embeddings 
+    chunking and vector Store : Chunk the content, and store in vector Database and search based on retriver (Indexing not required for this) 
+
+    #Document Loading  --> Splitting --> Embeddings --> Indexing --> Storing inside Vector Database
+###################################
+
+   
+    # Document Loading : 
+        Langchain store the documents and its page Contents as "METADATA"
+        Convert the information into uniform structure
+
+    # Splitting / Chunking : 
+        Split it into chunks and each chunks centered around each topic  .
+        - This helps for right context size for retrival.
+        - we can add metadata() if we want to filter the response after search is done.
+    
+    #Embeddings : 
+        convert the chunks into embeddings.
+        - always use same "Embedding Model" When we convert the the document and questions into embeddings .
+        - This enables semantic serach
+        Embedding Models: https://docs.langchain.com/oss/python/integrations/text_embedding
+    #indexing : 
+        organize the knowledge for retrival
+
+    # Storing in vector database  : 
+        Stores the embeddings into vector database
+        - Vector DB helps for vector matchings i.e.: match the query embedding from from the document embedding
+        # e.g. : Pinecone, Chroma
+
+
+#Retrival : 
+    # Retriver handles the questions and breakdown the questions into Embeddings .
+    # It gets search in the vector database   to find the closest match , these search is based on Semantic Similarity.
+    
+
+#Augument : 
+    Combine query, Context and  Retrived information  and send it to LLM .    
+
+
+#Generation :
+    LLM generate response based on the query and Context and Retrived information
+
+
+
+
+
+
+        
+

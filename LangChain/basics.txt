@@ -1,0 +1,77 @@
+LangChain : 
+    LangChain is an open source framework with a pre-built agent architecture and integrations for any model or 
+    tool, so you can build agents that adapt as fast as the ecosystem evolves
+======================================
+Usecase of LangChain :
+
+Usecase - 1 : 
+    We generally can not reveal our sensitive information to ChatGPT. 
+    LangChain comes into picture that masks the sensitive information before making LLM call.
+
+Important Links : 
+https://www.langchain.com/
+    https://www.langchain.com/deep-agents
+    https://www.langchain.com/langchain
+    https://www.langchain.com/langgraph
+
+LangChain docs :   1 - https://www.krishnaik.in/ai-tutorials/langchain/middleware
+                    2- https://docs.langchain.com/oss/python/langchain/agents 
+                        Deep AGents --> Overview for all the contexts and information about Execution Environmrnt, Delegation, Steering, Context Management
+                        LangChain --> Agents Use case of all the elements
+LangChain Reference : https://reference.langchain.com/python/deepagents
+
+
+###=====================================================================
+
+
+Execution environment : 
+======================
+- The execution environment is where an agent acts. It has four layers:
+    Tools: custom functions, APIs, and databases the agent can call
+    Virtual filesystem: file tools backed by pluggable backends
+    Filesystem permissions: declarative access control over which paths agents can read or write
+    Code execution: sandboxed shell execution and an in-process JavaScript interpreter.
+
+    code : 
+    ````````
+    agent = create_agent(
+    model="openai:gpt-5.5",
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=StateBackend())
+        ]
+    )
+
+
+Context Management : 
+========================
+- The context management component controls what the agent knows, how long it can operate within token limits, and what it retains across sessions. 
+It has four layers:
+    Skills: on-demand domain knowledge loaded progressively from skill files
+    Memory: persistent instructions and preferences loaded at startup from AGENTS.md files
+    Summarization and context offloading: automatic compression of conversation history and large tool results
+    Prompt caching: static prompt sections are cache-eligible to speed up inference and reduce cost on supported models.
+ 
+    code : 
+    ```````
+        agent = create_agent(
+    model=model,
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        SummarizationMiddleware(model=model, backend=backend),
+        MemoryMiddleware(backend=backend, sources=["./AGENTS.md"]),
+        SkillsMiddleware(backend=backend, sources=["./skills/"]),
+    ])
+
+
+Planning & Delegation : 
+=================
+The delegation component enables agents to break large problems into smaller, parallelizable units of work. It has two layers:
+    Task planning: an opt-in write_todos tool for structured task tracking
+    Subagents: ephemeral child agents that handle isolated subtasks
+
+Steering : 
+=============
+The steering component gives humans control over agent behavior at runtime and sets filesystem permissions for agent work.
+    Human-in-the-loop

@@ -1,0 +1,68 @@
+ToolRuntime ==> use with "@tool" functions i.e.: the function use inside "tools" argument of the creat_agent()
+
+Runtime ==> Middleware hooks (@before_model, @after_model, …)
+
+
+ToolRunTime : 
+=================
+@tool
+def update_user_info( runtime: ToolRuntime[CommonContext, CustomState] ) -> Command:
+    """Look up and update user info."""
+    user_id = runtime.context.user_id    # runtime.context["user_id"]
+    name = "John Smith" if user_id == "user_123" else "Unknown user"
+    return Command(update={
+        "user_name": name,
+        # update the message history
+        "messages": [
+            ToolMessage(
+                "Successfully looked up user information",
+                tool_call_id=runtime.tool_call_id
+            )
+        ]
+    })
+
+agent = create_agent(
+    model="gpt-5-nano",
+    tools=[update_user_info],
+    state_schema=AgentState,
+    context_schema=CommonContext,
+)
+
+
+
+
+Runtime : 
+============
+
+
+@dataclass
+class CustomContext:
+    user_id: str
+
+
+@after_model
+def validate_response(state: AgentState, runtime: Runtime[CustomContext]) -> dict | None:
+    """Remove messages containing sensitive words."""
+    STOP_WORDS = ["password", "secret"]
+
+    last_message = state["messages"][-1]                    #use 'state'
+    user_id = runtime.context.user_id                       #use runtime --> Commoncontext variabiale 'user_id'
+    
+    if any(word in last_message.content for word in STOP_WORDS):
+        return {"messages": [RemoveMessage(id=last_message.id)]}
+    return None
+
+
+
+agent = create_agent(
+    model="gpt-5-nano",
+    middleware = [validate_response],
+    state_schema=AgentState,
+    context_schema=CommonContext,
+)
+
+result = agent.invoke({
+    "messages": "look up user information",
+}
+   context = CommonContext(user_id = 'us3674')                   
+)

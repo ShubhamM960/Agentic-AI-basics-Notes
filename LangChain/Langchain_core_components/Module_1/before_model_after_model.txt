@@ -1,0 +1,18 @@
+@before_agent , @after_agent ==> calls only once
+@before_model, @after_model ==> calls multiple times after or before model call
+
+
+before_agent: to acess the messages inside @before_agent  function / middleware -  the  before the message reach to the agent
+            e.g.: to trim the message 
+after_agent : to acess the messages inside @after_agent  function / middleware - after the message reach to the agent .
+            e.g.: To Delete the messages
+
+
+#before_model : 
+   Access short term memory (Agentstate) inside @before_model middleware to process messages before model calls.
+   Link : https://docs.langchain.com/oss/python/langchain/short-term-memory#before-model
+
+
+#after_model : 
+   Access short term memory (Agentstate) inside @after_model middleware to process messages after model calls.
+   Link : https://docs.langchain.com/oss/python/langchain/short-term-memory#before-model
