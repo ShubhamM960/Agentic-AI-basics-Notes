@@ -1,0 +1,59 @@
+####What is Langsmith ? 
+Ans : 
+- Integrated Development Environment (IDE) for LangGraph applications.
+- Uses the API as its back-end, allowing real-time testing and exploration of graphs.
+- It helps  to trace the activity in the UI of Langsmith Studio website . like we can view and test the agents and can debug the steps that it executes. 
+- It is like Agentforce DX (AFDX) .
+
+- We can use langchain agent and langgraph agent both for langsmith to track accessibility and trace .
+
+
+
+#### How to initialise Langsmith Studio?
+Ans : 
+
+        STEPS BY STEPS : 
+        ====================
+        1. Setup Virtual environment 
+
+        2. Setup ".env" with below values  : 
+        ````````````````````````````````````````
+        LANGSMITH_TRACING="true" or "false"
+        LANGSMITH_API_KEY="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" #https://smith.langchain.com/o/babda391-639a-47ee-af20-bc6ea6ec1744/settings/apikeys --> ssm3123@gmail.com
+        LANGSMITH_PROJECT="langchain-academy"
+
+        3. Setup 'Studio' : 
+        ``````````````````````
+        * Studio folder is a custom IDE for viewing and testing agents.
+        * To start the langsmith local development server, make sure your virtual environment is active and run the following command in your terminal in the `/studio` directory :
+        * terminal "xxxx/studio" should be present as directory path 
+        * Make sure that the 'langgraph.json' file has correct node values .
+          set initial values to initialize Langsmith in 'langgraph.json' file:  https://docs.langchain.com/oss/python/langgraph/studio
+        * run command  ==>     langgraph dev
+        * it will give a langsmith server link, we can check the agent activity and traceability there 
+        (This 'studio' folder should contain .env file and the agent usable .py file so that it can detect everything at once .)
+
+
+follow these below videos for step by step setup Langsmith Studio: 
+=======================================================================
+https://academy.langchain.com/courses/take/intro-to-langgraph/lessons/69748093-getting-set-up-video-guide ( 0:00 to 6:00)
+https://academy.langchain.com/courses/take/intro-to-langgraph/lessons/58238461-lesson-3-langsmith-studio
+
+
+--> https://academy.langchain.com/courses/take/intro-to-langgraph/lessons/58239232-lesson-6-agent
+
+
+####  Langsmith tracing : 
+===============================
+--> for code follow : module-1/studio/agent.py 
+--> set the below in .env file : -->  langsmith apikey, openaiapikey, LANGSMITH_TRACING = "true" ,LANGSMITH_PROJECT 
+- use the below in python import statement for tracing :
+import truststore
+truststore.inject_into_ssl() 
+
+- tracing records are available in "Langsmith-> tracing" if we run the python files from our local system or if we run them through langsmith studio
+
+
+
+
+==> trouble shoot if not able to open the langsmith studio : https://docs.langchain.com/langsmith/troubleshooting-studio

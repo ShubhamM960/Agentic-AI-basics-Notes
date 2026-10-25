@@ -9,8 +9,19 @@
 from dotenv import load_env
 load_env()
 
+import os
 from langchain.chat_models import init_chat_model
 from langchain.messages import HumanMessage, AIMessage, SystemMessage
+import getpass
+
+
+#set up : OPENAI_API_KEY
+def _set_env(var: str):
+    if not os.environ.get(var):
+        os.environ[var] = getpass.getpass(f"{var}: ")
+
+_set_env("OPENAI_API_KEY")
+
 
 model = init_chat_model(
     model = "gpt-5-nano",
@@ -38,8 +49,8 @@ print(response.content)
 print(response.response_metadata)
 
 #===============================================
-
-## Tools calling 
+                                ## Tools calling 
+#===============================================                                
 from langchain.tools import tool
 @tool
 def get_weather() ->str :
@@ -51,9 +62,18 @@ model_with_tool = model.bind_tools([get_weather])
 response_tool = model_with_tool.invoke(''' Question ''')
 
 #====================================#
-
-##Use the Provider model directly with langchain 
+                    #====================================#
+                    ##Use the Provider model directly with langchain 
+                    #====================================#
 from langchain_openai import ChatOpenAI
+
+#set up : OPENAI_API_KEY
+def _set_env(var: str):
+    if not os.environ.get(var):
+        os.environ[var] = getpass.getpass(f"{var}: ")
+
+_set_env("OPENAI_API_KEY")
+
 
 model = ChatOpenAI( temperature=0.0,
                     model="gpt-4o-mini",        # or "gpt-3.5-turbo" if you prefer
@@ -91,8 +111,8 @@ except Exception as e :
 ###=============================================================
 
 
-###Configurable models ##############
-
+                                ###Configurable models ##############
+                                #===============================================
 from langchain.chat_models import init_chat_model
 
 configurable_model = init_chat_model(temperature=0)
@@ -107,7 +127,7 @@ configurable_model.invoke(
 )
 
 
-##########==============================================================
+##########=====================
 ### config 
 
 response = model.invoke(

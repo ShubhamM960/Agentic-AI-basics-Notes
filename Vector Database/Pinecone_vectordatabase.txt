@@ -5,32 +5,10 @@ create an account . set the vector dimension, metric .
 assemble the API Key
 
 ================================================================================
-import pinecone
-from pinecone import Pinecone, ServerlessSpec
-import os
-from dotnev import load_dotnev, find_dotnev
 
-load_dotnev(find_dotnev(), override = True)
-pc= Pinecone(api_key = os.environ.get('PINECONE_API_KEY') , environment = os.environ.get('PINECONE_ENV'))
-
-print(pc.indexes())
-
-#create indexes
-pc.create_index (
-            name = new_index_name,
-            dimension = value,
-            metric = metricvalue,
-            specs = ServerlessSpec(cloud = 'aws', region = 'us-east-1')
-        )
-
-
-#Upsert data into vector database
-index = pc.index(name = indexname)
-index.upsert(
-            [
-               ("Dog", [4.0, 0, 1.0]),
-               ("Cat", [3.0, 0.2, 0.8]),
-                ("Elephant", [8.0, 3.0, 5.0]),
-                ("Chicken", [2.0, 0.1, 0.3])           
-            ]
-                )
+Pinecone's Multilayer Security Model (Access control of Pinecone Vector DB) : 
+------------------------------------------------------------------------------
+* All Permission : Complete Read / Edit access to project data 
+* ReadWrite Control Plane : Create, Delete, config index, backup, collection
+* Readonly control Plane : Read resource but can not do any modification 
+* Data Plane Operation : control vector store operation like : Upsert, Delete, query 

@@ -33,8 +33,8 @@ for res in response["message"] :
     print(res.content)
     
 ####======================================================================
-#system_prompt --> It helps for shorter and higher quality response
-
+                 #system_prompt --> It helps for shorter and higher quality response
+####======================================================================
 sysprompts = ''' 
     You are a science fiction writer, create a space capital city at the users request.
 

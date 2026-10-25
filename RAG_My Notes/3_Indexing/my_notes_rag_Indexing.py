@@ -38,6 +38,7 @@ documents = [
     )
     for t in tickets
 ]
+query = 'User not able to log in'
 
 vector_index = VectorStoreIndex.from_documents(documents)
 query_engine = vector_index.as_query_engine(similarity_top_k=3)
@@ -55,7 +56,8 @@ response = summary_engine.query(query)
 
 
 
-######  DOUBT   ###########
+######  Storage   ###########
+# A vector storage is already present and want to query from that 
 storage_context = StorageContext.from_defaults(persist_dir=persist_dir)
 loaded_index = load_index_from_storage(storage_context)
 response = loaded_index.as_query_engine().query(query)

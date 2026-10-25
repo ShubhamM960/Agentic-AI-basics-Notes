@@ -20,14 +20,14 @@ from dotenv import load_dotenv
 client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
 
 ###Create embeddings of the document content
-with open('../../data/synthetic_tickets.json', 'r') as f:
+with open('<filepath>', 'r') as f:
     tickets = json.load(f)
 
 doc_info = [f"{t['title']}. {t['description']}" for t in tickets]
 doc_res = client.embeddings.create(input=doc_info, model='text-embedding-3-small')
 doc_embeddings = np.array([data.embedding for data in doc_res.data])
 
-## Create embeddings for the question
+## Create embeddings for the question and use the same model for embeddings
 query = "Database is running very slowly"  # Changed from original
 ques_res = client.embeddings.create(input=[query], model='text-embedding-3-small')
 query_embedding = np.array([ques_res.data[0].embedding])
@@ -36,7 +36,8 @@ query_embedding = np.array([ques_res.data[0].embedding])
 similarities = cosine_similarity(query_embedding, doc_embeddings)[0]
 
 k= 5
-top_indices = np.argsort(similarities)[::-1][:k]
+top_indices = np.argsort(similarities)[::-1][:k] # represent the best matching embeddings indexes after sorting - and get the top 5 match
+
 
 count = 0
 threshold = 0.5

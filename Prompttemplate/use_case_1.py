@@ -70,6 +70,7 @@ print(response.content)
 
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage
+
 prochat_templatempt = ChatPromptTemplate.from_messages([
     ("system", "You are a helpful assistant."),
     MessagesPlaceholder("history"),
@@ -117,6 +118,26 @@ llm = ChatOpenAI( temperature=0.0,
 res = llm.invoke(template_res)
 
 
+######## *** #######
+prochat_templatempt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant."),
+    MessagesPlaceholder("history"),
+    ("human", "{input}"),
+])
+
+prompt_response = prochat_templatempt.invoke({
+    "history": [
+        HumanMessage(content="My name is Sam."),
+        AIMessage(content="Hi Sam!"),
+    ],
+    "input": "What is my name?",
+})
+
+llm = ChatOpenAI( temperature=0.0,
+                    model="gpt-4o-mini",        # or "gpt-3.5-turbo" if you prefer
+                    openai_api_key= "OPENAI_API_KEY",
+                    max_token = 80)
+res = llm.invoke(prompt_response)
 ##==========================================================
 #######       few shot messages         ##############
 from langchain_core.prompts import ChatPromptTemplate, FewShotChatMessagePromptTemplate

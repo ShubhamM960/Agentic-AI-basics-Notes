@@ -2,6 +2,10 @@ from langchain.agents import create_agent
 from langchain.messages import HumanMessage, AIMessage, SystemMessage
 from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver  
+from dotenv import load_dotenv
+
+
+load_dotenv()
 
 agent = create_agent(
     model ="gpt-5-nano",

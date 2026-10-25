@@ -1,4 +1,9 @@
-Vector Database : Numerical represenation of the complete data such as text, images, sounds and other i.e. Embeddings .
+ Create embeddings of the  documents / source data.
+
+ Embeddings : 
+    Numerical represenation of the complete data such as text, images, sounds and other .
+
+ Vector Database : Stores the embeddings .
                 So with in the Vector Databases texts are generaylly get searched -  based on the semantic similarity .
 
 - It allows storage, indexing, data handling, semantic search (Useful for AI)
@@ -6,3 +11,27 @@ Vector Database : Numerical represenation of the complete data such as text, ima
 Commonly usd for : 
     Recomendation system (Facebook, Netflix, youtube)
     Semantic Search (Use with AI)
+
+
+- Some common Vector Databases are : Chroma, Pinecone, FAISS, Qdrant, Milvus, Weaviate
+
+
+##################################################################
+
+-Access Control for Vector DB : 
+
+1)ACL (Access Control List) : 
+    Grant access to the list of specific users.
+    For a large enterprise systemm it is hard to provide access / revoke access to users everytime 
+
+2) Role Based Access Control : 
+    Grant access based on the Role like admin, guest.
+    It is more scalabale than ACL .
+
+3) Attribute based Access Control : 
+    Grant access to the user based on the users use resource,action, context
+
+4) Relationship based Access control : 
+    Grant access based on users resource Relationship.
+    MOstly use in social media, network system, collaboration platforms.
+

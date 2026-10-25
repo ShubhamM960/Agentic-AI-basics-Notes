@@ -3,20 +3,33 @@
   processes documents, load them, split them into chunks, convert each chunk into an embedding (a list of numbers representing meaning), and store those embeddings in a vector database. 
 - The retrieval side handles questions- convert the question into an embedding, search the vector database for closest matches, then feed those matching chunks to the AI for a grounded answer.
 
+#Why Rag is important ? 
+Ans :
+ -Only LLM is not enough for provding the information. It may hallucianite 
+ - RAG bridge the gap between what LLM knows and what your organization has .
+
+# What RAG solves ?
+Factual Accuracy : Ground the  real data .
+Always up to date : Knowledge updates with out re-training the model. means new data can be chunks , indexed in minutes and available for all the questions.
+Traceable source : Answers sites its source for verification
+Cost Effective : No need to fine tune the model everytime with updated infiormation (with  billions of parameters)
+Domain Specific : work with private data . like HR policyies, medical record, legal docs, customer support policies
+
 
 #RAG PROCESS END TO END  : 
+  Offline Phase : 
     - Load the document.
     - Splitter convert it into chunks. Each chunks converts to embedding with a model.
     - organize the embeddings with the help of indexing.
     - Stores the organize embedding into Vector Database
     
-
+  Online Phase : 
     - User asked a query .
     - The query converts into embeddings and use the same model for embeddings that used earlier . Different model for Document embedding and query embeddings can creat confusion and may generate wrong response.
     - based on the query , Search the information from the  "vector DB or knowledge store" 
-    - retrive the informations that matches the query . 
-    - Retrived information and query  send to LLM 
-    - LLM combines the query and retrive infromation and generate a response 
+    - retrive the informations that matches the query based on the semantic Similarity. 
+    - Retrived information and query, instructions  send to LLM 
+    - LLM combines the query , Context/instructions and retrive infromation and generate a response .
 
 
 
@@ -50,7 +63,7 @@ There are multiple RAG strategy :
     # Storing in vector database  : 
         Stores the embeddings into vector database
         - Vector DB helps for vector matchings i.e.: match the query embedding from from the document embedding
-        # e.g. : Pinecone, Chroma
+        # e.g. : Pinecone, Chroma,  Quadrant, FAISS
 
 
 #Retrival : 
