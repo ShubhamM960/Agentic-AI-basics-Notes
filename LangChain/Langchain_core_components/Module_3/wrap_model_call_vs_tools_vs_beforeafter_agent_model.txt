@@ -1,5 +1,5 @@
 @wrap_model_call :
-    when agent's mdel, tools  needs to chnage or update while running.
+    when agent's model, tools  needs to chnage or update while running.
 
 @dynamic_prompt : when we need to return dynamic prompt as per the criteria
 

@@ -1,1 +1,32 @@
 Langgraph : Langgraph is agent runtime and low level orchestration framework . It helps to build agents that can handle complex task efficiently .
+
+Why Langgraph ?
+Ans :
+- Streaming first architecture
+- Flexible agent patterns
+- State management
+- Persistance and Human - in- the loop
+- Debug and Observability with LangSmith
+- Production ready with Langgraph platform
+
+
+Elements :
+===========
+State : context or memory that is maintained and updated as the computation progresses.
+
+Node : Building block of your LangGraph. Each node represents a function or a computation step.
+       Each node performs specific tasks, such as processing input, making decisions, or interacting with external APIs.
+
+Edge : Connect the nodes in your graph, defining the flow of computation. 
+       conditional edges, allowing you to dynamically determine the next node to execute .
+
+PERSISTANCE : 
+==================
+
+What are Checkpointers : 
+    LangGraph leverages built-in checkpointers to save the entire state of your agent workflow at specific points .
+    i.e. : using 'thread' --> { 'configurable' : {'thread_id' : '<xyz>'} }
+
+Resume State : Agent seamlessly pick up exact point where it left 
+Human in the loop : Human intervention to review and decision making , then allowing agent to resume from that exact point
+

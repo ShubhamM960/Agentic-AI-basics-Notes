@@ -15,34 +15,32 @@ Traceable source : Answers sites its source for verification
 Cost Effective : No need to fine tune the model everytime with updated infiormation (with  billions of parameters)
 Domain Specific : work with private data . like HR policyies, medical record, legal docs, customer support policies
 
-
 #RAG PROCESS END TO END  : 
-  Offline Phase : 
-    - Load the document.
-    - Splitter convert it into chunks. Each chunks converts to embedding with a model.
-    - organize the embeddings with the help of indexing.
-    - Stores the organize embedding into Vector Database
+    Offline Phase : 
+        - Load the document.
+        - Splitter convert it into chunks. Each chunks converts to embedding with a model.
+        - organize the embeddings with the help of indexing.
+        - Stores the organize embedding into Vector Database
     
-  Online Phase : 
-    - User asked a query .
-    - The query converts into embeddings and use the same model for embeddings that used earlier . Different model for Document embedding and query embeddings can creat confusion and may generate wrong response.
-    - based on the query , Search the information from the  "vector DB or knowledge store" 
-    - retrive the informations that matches the query based on the semantic Similarity. 
-    - Retrived information and query, instructions  send to LLM 
-    - LLM combines the query , Context/instructions and retrive infromation and generate a response .
+    Online Phase : 
+        - User asked a query .
+        - The query converts into embeddings and use the same model for embeddings that used earlier . Different model for Document embedding and query embeddings can creat confusion and may generate wrong response.
+        - based on the query , Search the information from the  "vector DB or knowledge store" 
+        - retrive the informations that matches the query based on the semantic Similarity. 
+        - Retrived information and query, instructions  send to LLM 
+        - LLM combines the query , Context/instructions and retrive infromation and generate a response .
 
 
 
-########################
+#################################################################################################################################
 There are multiple RAG strategy : 
     Embeddings : using provider embeddings directly and search the content 
     Indexing   : Organise the knowledge or embeddings 
     chunking and vector Store : Chunk the content, and store in vector Database and search based on retriver (Indexing not required for this) 
 
     #Document Loading  --> Splitting --> Embeddings --> Indexing --> Storing inside Vector Database
-###################################
 
-   
+############################################################################################################################################
     # Document Loading : 
         Langchain store the documents and its page Contents as "METADATA"
         Convert the information into uniform structure
@@ -64,7 +62,7 @@ There are multiple RAG strategy :
         Stores the embeddings into vector database
         - Vector DB helps for vector matchings i.e.: match the query embedding from from the document embedding
         # e.g. : Pinecone, Chroma,  Quadrant, FAISS
-
+############################################################################################################################################
 
 #Retrival : 
     # Retriver handles the questions and breakdown the questions into Embeddings .
@@ -78,6 +76,15 @@ There are multiple RAG strategy :
 #Generation :
     LLM generate response based on the query and Context and Retrived information
 
+################################################################################################################################################
+
+
+#INTENT BASED QUERY ROUTING :
+    When we will work with multiple databases , so LLM does not know wher eto look and search for the answer . 
+    - So if our production system has multiple databases . Then in the Prompt itself specify in which possible databases the agent should go and search . 
+    - in this case agent will only look through those databases and provide the answer. This will reduce the token cost, and time..
+    e.g.: que : "What is the leavce policy and total number ofleaves availabe in the organization?"
+        Prompt : ''' For leave policy related information seach in the "policy_db" and provide the answer ''' 
 
 
 
@@ -85,3 +92,16 @@ There are multiple RAG strategy :
 
         
 
+## When to Use  Agentic RAG vs rag_chain : 
+
+| Use Case |                                Direct RAG | Agentic RAG |
+|------------------------------------------|-----------|-------------|
+| Simple Q&A                               |    ✅     |    ❌       |
+| Low latency needed                       |    ✅     |    ❌       |
+| Complex multi-step queries                    ❌     |    ✅       |
+| Multiple data sources                    |    ❌     |    ✅       |
+| Interactive conversation                 |    ❌     |    ✅       |
+| Predictable behavior                     |    ✅     |    ❌       |
+| Cost-sensitive                           |    ✅     |    ❌       |
+
+---

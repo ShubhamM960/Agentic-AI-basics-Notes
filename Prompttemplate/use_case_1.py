@@ -42,7 +42,7 @@ print(prompt.invoke(
     ))
 
 ##======================================================
-#######       Chatprompt template         ################
+#######       Chatprompt template  with No memory      ################
 #######======================================###########
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
@@ -68,6 +68,10 @@ print(response.content)
 # })
 #### ########                        
 
+
+##======================================================
+#######       Chatprompt template  with memory      ################
+#######======================================###########
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage
 
@@ -103,29 +107,20 @@ print(response.content)
 ##=========================================================================
 ####### Combine ChatPromptTemplate / PromptTemplate and ChatOpenAIAgent ##############
 ##=========================================================================
-chat_template = ChatPromptTemplate.from_messages([
-    ("human", "Help me with some {pet} name")
-])
 
-prompt_template = chat_template.message[0].prompt.template()
-
-template_res = prompt_template.invoke({"pet" : "dog"})
-
-llm = ChatOpenAI( temperature=0.0,
-                    model="gpt-4o-mini",        # or "gpt-3.5-turbo" if you prefer
-                    openai_api_key= "OPENAI_API_KEY",
-                    max_token = 80)
-res = llm.invoke(template_res)
-
-
-######## *** #######
 prochat_templatempt = ChatPromptTemplate.from_messages([
     ("system", "You are a helpful assistant."),
     MessagesPlaceholder("history"),
     ("human", "{input}"),
 ])
 
-prompt_response = prochat_templatempt.invoke({
+llm = ChatOpenAI( temperature=0.0,
+                    model="gpt-4o-mini",        # or "gpt-3.5-turbo" if you prefer
+                    openai_api_key= "OPENAI_API_KEY",
+                    max_token = 80)
+chain = prochat_templatempt | llm 
+
+res = chain.invoke({
     "history": [
         HumanMessage(content="My name is Sam."),
         AIMessage(content="Hi Sam!"),
@@ -133,11 +128,17 @@ prompt_response = prochat_templatempt.invoke({
     "input": "What is my name?",
 })
 
-llm = ChatOpenAI( temperature=0.0,
-                    model="gpt-4o-mini",        # or "gpt-3.5-turbo" if you prefer
-                    openai_api_key= "OPENAI_API_KEY",
-                    max_token = 80)
-res = llm.invoke(prompt_response)
+# chain = prochat_templatempt | llm | { "history": [
+#         HumanMessage(content="My name is Sam."),
+#         AIMessage(content="Hi Sam!"),
+#     ],
+#     "input": RunnablePassthrough(),
+# }
+
+# input = "What is my name?"
+# res = chain.invoke({"input": input})
+
+print(res)
 ##==========================================================
 #######       few shot messages         ##############
 from langchain_core.prompts import ChatPromptTemplate, FewShotChatMessagePromptTemplate

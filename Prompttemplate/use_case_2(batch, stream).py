@@ -1,4 +1,5 @@
 ######## batch() : 
+# list of inputs → list of outputs
 from langchain_openai import ChatOpenAI
 from langchain.messages import SystemMessage, HumanMessage, AIMessage
 from langchain_core.prompts import ChatPromptTemplate
@@ -31,6 +32,7 @@ res = model.batch([
 
 
 ######## stream() :
+# single input  → output token by token
 # It prints the values in chunks , so best way if we store the response in a list and print it in a loop
 from langchain_openai import ChatOpenAI
 from langchain.messages import SystemMessage, HumanMessage, AIMessage

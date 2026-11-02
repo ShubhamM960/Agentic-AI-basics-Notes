@@ -58,7 +58,7 @@ def run_model(user_message : Dict[str, Any] , function : list[str] ) -> str :
     response = client.chat.completions.create(
                 model="gpt-4o",
                 messages = messages,
-                tools= tool_calls,
+                tools= tools_schema,
                 tool_choice="auto",
             )
     response_message = response.choices[0].message

@@ -1,0 +1,15 @@
+{
+  "dockerfile_lines": [],
+  "graphs": {
+    "simple_graph": "./simple.py:graph",
+    "router": "./router.py:graph",
+    "agent": "./agent.py:graph",
+    "chain": "./chain.py:graph",
+    "parallel": "./parallel.py:graph"
+  },
+  "env": "./.env",
+  "python_version": "3.14",
+  "dependencies": [
+    "."
+  ]
+}

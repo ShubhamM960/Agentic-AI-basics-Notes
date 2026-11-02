@@ -64,12 +64,18 @@ def create_vector_store(chunks: list, persist_dir: str = CHROMA_DIR) -> Chroma:
 
     print(f"\n📦 [VectorStore] Embedding {len(chunks)} chunks → ChromaDB ...")
     chroma_client = chromadb.PersistentClient(path=persist_dir)
-    vector_store = Chroma.from_documents(
-        documents=chunks,
-        embedding=embeddings,
-        persist_directory=chroma_client,
-        collection_name=COLLECTION,
-    )
+    
+    #check if the collection exists
+    vector_store = load_vector_store(persist_dir=persist_dir)
+
+    #if the collection does not exist, create it
+    if not vector_store.collection.exists():
+        vector_store = Chroma.from_documents(
+            documents=chunks,
+            embedding=embeddings,
+            persist_directory=chroma_client,
+            collection_name=COLLECTION,
+        )
 
     print(f"✅ [VectorStore] Stored {len(chunks)} vectors → '{persist_dir}/'")
     return vector_store

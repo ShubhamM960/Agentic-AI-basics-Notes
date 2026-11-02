@@ -100,7 +100,6 @@ index = pc.Index(index_name)
 
 # 2) Embedding model + vector store
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-vector_store = PineconeVectorStore(index=index, embedding=embeddings)
 
 # 3) Your data (could also come from PDFs, web pages, etc.)
 docs = [
@@ -115,7 +114,9 @@ chunks = splitter.split_documents(docs)
 
 # 4) Embed and store (upsert)
 doc_ids = [f"doc-{i+1}" for i in range(len(chunks))]   # fixed IDs mean re-running won't create duplicates
+vector_store = PineconeVectorStore(index=index, embedding=embeddings)
 vector_store.add_documents(documents=chunks, ids=doc_ids)
+#vector_store = PineconeVectorStore.from_documents(index=index, embedding=embeddings, documents=chunks, ids=doc_ids)
 print("Stored", len(chunks), "chunks")
 
 

@@ -36,6 +36,8 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain.chains import create_retrieval_chain
 from langchain.chains.combine_documents import create_stuff_documents_chain
+from langchain_core.output_parsers import StrOutputParser  # Parse LLM output
+from langchain_core.runnables import RunnablePassthrough  # Pass data through pipeline
 
 load_dotenv()
 
