@@ -28,7 +28,7 @@ client = MultiServerMCPClient(
     }
 )
 
-tools = await client.get_tools()
+tools =  client.get_tools()
   
 agent = create_agent(
     model="gpt-5-nano",
@@ -41,7 +41,7 @@ messages = [
     HumanMessage(content = "Questions")
 ]
 
-res = await agent.invoke(
+res =  agent.invoke(
     {
         "mcp_response" : messages
     },
@@ -72,13 +72,13 @@ client = MultiServerMCPClient(
 )
 
 # get tools
-tools = await client.get_tools()
+tools =  client.get_tools()
 
 # get resources
-resources = await client.get_resources("local_server")
+resources =  client.get_resources("local_server")
 
 # get prompts
-prompt = await client.get_prompt("local_server", "prompt")
+prompt =  client.get_prompt("local_server", "prompt")
 prompt = prompt[0].content
 
 from langchain.agents import create_agent
@@ -91,7 +91,7 @@ agent = create_agent(
 
 thread_config = {"configurable": {"thread_id": "1"}}
 
-response = await agent.ainvoke(
+response = agent.ainvoke(
     {"messages": [HumanMessage(content="Tell me about the langchain-mcp-adapters library")]},
     config=thread_config
 )

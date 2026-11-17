@@ -1,0 +1,24 @@
+- In Langgraph when we use or consider memory  ==> always remember to use :
+    thread_id
+    user_id (only for Long Term memory)
+    e.g. : thread_config = { 'configurable' : { 'thread_id' : '1', 'user_id' : '123'}}
+    thread_config = { 'configurable' : { 'thread_id' : str(uuid.uuid4()), 'user_id' : '123'}}
+=============================================================================================
+short-term memory : stores the context , information only for the current session.
+    How to  use in Langgraph: 
+        from langgraph.checkpoint.memory import MemorySaver
+        builder.compile(checkpointer = MemorySaver())
+    when to use : Message Summerize, Message filtering, message delete
+    - MemorySaver() --> stores in RAM
+
+Long-term Memory : It can Persists across conversations . like preferences, decision making, conversations.
+    how to use : 
+        from langgraph.store.memory import InMemoryStore
+        builder.compile(store = InMemoryStore())
+    when to use : To remember information about a specific profile or for list of profiles.
+
+
+- For Production : 
+=======================
+    * Use PostGresStore, SqliteSaver, MongoDB Store
+        e.g.: https://docs.langchain.com/oss/python/langgraph/add-memory

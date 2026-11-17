@@ -25,10 +25,9 @@ Ans :
         3. Setup 'Studio' : 
         ``````````````````````
         * Studio folder is a custom IDE for viewing and testing agents.
-        * To start the langsmith local development server, make sure your virtual environment is active and run the following command in your terminal in the `/studio` directory :
-        * terminal "xxxx/studio" should be present as directory path 
-        * Make sure that the 'langgraph.json' file has correct node values .
-          set initial values to initialize Langsmith in 'langgraph.json' file:  https://docs.langchain.com/oss/python/langgraph/studio
+        * To start the langsmith local development server, make sure your virtual environment is active and run the following command in your terminal in the `abc/xyz/studio` directory :
+        * in the terminal directory path should be present as :  "abc/xyz/studio" 
+        * Make sure that the 'langgraph.json' file has correct node values . (https://docs.langchain.com/oss/python/langgraph/studio)
         * run command  ==>     langgraph dev
         * it will give a langsmith server link, we can check the agent activity and traceability there 
         (This 'studio' folder should contain .env file and the agent usable .py file so that it can detect everything at once .)
@@ -45,7 +44,7 @@ https://academy.langchain.com/courses/take/intro-to-langgraph/lessons/58238461-l
 
 ####  Langsmith tracing : 
 ===============================
---> for code follow : module-1/studio/agent.py 
+--> for code follow :LangGraph/module-1/studio/agent.py 
 --> set the below in .env file : -->  langsmith apikey, openaiapikey, LANGSMITH_TRACING = "true" ,LANGSMITH_PROJECT 
 - use the below in python import statement for tracing :
 import truststore

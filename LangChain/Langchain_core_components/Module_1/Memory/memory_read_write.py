@@ -79,7 +79,7 @@ agent = create_agent(
 result = agent.invoke({
     "messages": "look up user information"
     },
-    context = CommonContext(user_id = 'udr7743')
+    context = CustomContext(user_id = 'udr7743')
 )
 print(result["messages"][-1].content)
 # > User is John Smith.

@@ -1,0 +1,58 @@
+----------------------------------------------------------------------------------------------------------------------
+SOURCE / REFERENCE : Week 4 - Post-class Resources(SWEs) - FDE -->  Multi Agent Systems & Orchestration - Recording  |                                                         
+----------------------------------------------------------------------------------------------------------------------
+
+
+Agent Orchestration : 
+=======================
+centralized Orchestration : 
+    - single Orchestrator (i.e.- Router agent / centralized agent) that decisides which action/tool to call / execute. 
+    - ensuring consistency and control.
+Dectralized Orchestration: 
+    - Multiple agents present in the system and these Agents makes their independent decisions.
+    - They are their own boss. They communicate each other when it is required
+    - ensuring scalability and resilience
+
+Hierarchical Orchestration: Higher level agents manages lower level agents , balancing control with task specific executon.
+
+Federated Orchestrations : 
+    - Agent collaborate without sharing data with each other. 
+    - Each of them have their own specific task and they will share information to the Centralized agents.
+    - It is like micro-services system.
+    - Useful for privacy sensitive applications.
+
+
+******************************************************************
+(Few information available in Drive --> FDE Course --> Multi Agent system )
+
+What is MULTI-AGENT System ? 
+Ans : 
+- A multi-agent system involves collaborating and communicating with each other to perform  tasks or solves problems.
+- Each agent has its independent entities like specific roles, goals, tools/actions.
+- These systems are used to tackle complex problems by leveraging the strengths of each agent.
+
+Benefits : 
+    - strong and reliable
+    - parallelization
+    - domain specific or specialized knowledge
+    - scalability
+    - collaboration : work together on complex task 
+    - Efficiency : For faster results
+
+E.g. : In a customer service scenario, different agents may handle different parts of an inquiry,
+         example FAQ bot, sentiment analysis and escalation agents.
+
+
+Multi-agent Workflow and patterns : 
+---------------------------------------
+
+
+*********************************************************************
+SubAgents : 
+    Subagents are useful for keeping the main agent's context clean and for providing specialized instructions.
+
+When to use subagents:
+    • When you want to keep the main agent focused on high-level coordination
+    • Specialized domains that need custom instructions or tools
+    • Tasks requiring different model capabilities
+

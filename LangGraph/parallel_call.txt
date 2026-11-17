@@ -1,0 +1,63 @@
+======================================================================================
+MAP-REDUCE (Send API) : call node in Parallel with different state value IN LANGGRAPH 
+=======================================================================================
+To call a node multiple time in parallel with different states use , Send()
+- "add_conditional_edges" required in this case
+
+Step 1: Break the big task into small sub-tasks
+  - Each sub-task should be independent (it doesn't need the others).
+  - Example: 10 reviews -> 10 small tasks (one task per review).
+
+Step 2: Call multiple instances of the next node(i.e. - FAN-OUT ) , once for each sub-task
+  - To do this, use:  Send("node_name", {input_key : value})
+  - Each call gets its OWN input (a different input each time).
+  - All the calls run AT THE SAME TIME (in parallel).
+  - Return a list of Send() .
+
+Step 3: Collect (aggregate) the results from all the calls
+  - Every call writes its result to the SAME state key.
+  - Add a reducer to that key so the results get JOINED, not overwritten:
+        results: Annotated[list, operator.add]
+
+Step 4: Give one final response
+  -  node reads all the collected results and builds one answer.
+
+Simple flow:
+  START -> split task -> [node x N, running in parallel] -> combine -> END
+
+=====================================================
+
+
+
+#######################################################################
+2. call node in Parallel with same state value IN LANGGRAPH 
+#######################################################################
+- Calling a node multiple time but with the same state value.
+- no "add_conditional_edges" required to call the next node
+- Use Command(update = , goto = LIST_OF_SEND_API_CALL)
+
+syntax : 
+------------
+Class CustomState(TypeDict) : 
+
+def orchestrator_node(state):
+
+    send_calls =[]
+    
+    lstName = state['abc']
+    send_calls.append(Send('node_x', {key_1 : x.v1, key_2 : x.v2}  for x in lstName  ))
+    
+    return Command( update = {
+        x : v1, y : v2, z: v3
+    },
+    goto = send_calls )
+
+
+builder.add_node('Orchestrator', orchestrator_node)
+builder.add_node('node_x', fun_x)
+builder.add_node('node_y', fun_y)
+
+builder.add_edges(START, 'Orchestrator')
+#'Orchestration' to 'node_x' : it will link via " Command(goto = lst) " , hence no required of add_conditional_edges('Orchestrator', decide_fun)
+builder.add_edges('node_x', 'node_y')
+

@@ -1,0 +1,195 @@
+Content : 
+===========
+1.Langgraph
+2.Langgraph Elements
+3.persistance
+4.conditional edges
+5.Subgraph
+
+
+
+
+
+Langgraph : 
+============
+       - Langgraph is agent runtime and low level orchestration framework . It helps to build agents that can handle complex task efficiently .
+       - Langraph supports multiagent collaboration in a structured way.
+       - Langraph = LangChain + Langraph orchestration layer, that is best for production grade complex AI apps.
+
+Why Langgraph ?
+Ans :
+- Streaming first architecture
+- Flexible agent patterns / multi-agent collaboration in a structured way
+- Provide more control
+- State management
+- Persistance and Human - in- the loop
+- LangChain + Langraph orchestration layer , Debug and Observability with LangSmith
+- Production ready with Langgraph platform
+
+
+Elements :
+===========
+State : context or memory that is maintained and updated as the computation progresses.
+
+Node : Building block of your LangGraph. Each node represents a function or a computation step.
+       Each node performs specific tasks, such as processing input, making decisions, or interacting with external APIs.
+
+Edge : Connect the nodes in your graph, defining the flow of computation. 
+       conditional edges, allowing you to dynamically determine the next node to execute .
+
+PERSISTANCE : 
+==================
+
+What are Checkpointers : 
+    - State and relevant metadata information at each step.
+    - LangGraph leverages built-in checkpointers to save the entire state of your agent workflow at specific points .
+    
+
+Thread : Collection of checkpoints.
+       i.e. : using 'thread' --> { 'configurable' : {'thread_id' : '<xyz>', 'uaer_id': '<1234>'} }
+Resume State : Agent seamlessly pick up exact point where it left 
+Human in the loop : Human intervention to review and decision making , then allowing agent to resume from that exact point
+                     e.g.: interrupt_before, interrupt
+
+===========================
+add_conditional_edges() : 
+==========================
+- It is use to call a node dynamically (a specific node or using Send()).
+- It also use to call a function dynamically using pre-built "ToolNode" and "tool_conditions"
+
+
+e.g.1 : 
+---------
+
+def decide_node(state:CustomState ) -> Literals['node_x', 'node_x'] :
+       .
+       .//Business Logic
+       .
+       if(cond):
+              return 'node_x'
+       else :
+              return 'node_y'
+
+
+builder = StateGraph(CustomState)
+
+builder.add_edge(START, 'node1')
+builder.add_conditional_edges('node1', decide_node, ['node_x', 'node_y'])
+
+
+e.g.:2 ==> Multiple tools for the agent ,  we have to invoke only one of the function and move to the next step
+-----------------------------------------------------------------------------------------------------------------
+def fun_1():
+       //Logic
+
+def fun_2():
+       //Logic
+
+def fun_3():
+       //Logic
+
+def decide_node(state:CustomState ) -> Literals['node_x', 'node_y'] : 
+       .
+       .//Business Logic
+       .
+       if(cond):
+              return 'node_x'
+       else :
+              return 'node_y'
+
+
+llm_with_agent_tools = llm.bind_tools(['fun_1', 'fun_2', 'fun_3'])
+
+def agent_fun(state : CustomState):
+       .
+       . // LOGIC
+       .
+       response = llm_with_agent_tools.invoke(query)
+
+
+builder = StateGraph(CustomState)
+
+builder.add_node('agent-node', agent_fun)
+
+builder.add_edge(START, 'agent-node')
+builder.add_conditional_edges('agent-node', decide_node, ['node_x', 'node_y'])
+
+
+             
+            agent-node
+              /    \     decide_node()  
+             /      \
+            /        \
+           Node_x   Node_y
+            
+
+e.g.:3 ==> We want to build an agent in LANGGRAPH
+ Multiple Functions are available for the agent. 
+We have to invoke them in loop(one after another) using LLM to solve a complex problem
+-------------------------------------------------------------------------------------------------------------
+- In this case we bind the functions to llm and invoke it .
+- create a node : 'tools' and ToolNode([fun_x, fun_y, fun_z])  .
+
+def fun_1():
+       //Logic
+
+def fun_2():
+       //Logic
+
+def fun_3():
+       //Logic
+
+              
+
+llm_with_tools = llm.bind_tools(['fun_1', 'fun_2', 'fun_3'])
+
+def fun_name(state : CustomState):
+       .
+       . // LOGIC
+       .
+       response = llm_with_tools.invoke(query)
+
+builder = StateGraph(CustomState)
+builder.add_node('node1', fun_name)
+builder.add_node('tools', ToolNode['fun_1', 'fun_2', 'fun_3'])
+
+builder.add_edge(START, 'node1')
+builder.add_conditional_edges('node1', tool_conditions, ['tools'])
+builder.add_edge('tools', 'node1')
+
+
+###################************************##########################
+
+
+SUBGRAPH : 
+-----------
+- A subGraph is a graph that use in main graph as a node.
+
+- When to use : 
+       ~  In Multi-Agent Systems, co-ordinate specialized agents as independent subgraphs for a complex workflow.
+       ~ Reuse : If we want to use a particular graph(sub-graph) across multiple graphs(main graphs).
+       ~ Teams work on separate subgraphs independently; as long as input/output schemas respected and the parent graph needs no knowledge of internal details.
+
+-How to call sub-graph :
+       a) call a subgraph inside a node :
+       ``````````````````````````````````````
+              def call_subgraph(state):
+                     #invoke sub-graph
+                     subgraph_output = subgraph.invoke({"bar": state["foo"]})                     
+                     return {"foo": subgraph_output["bar"]}    
+
+              builder = StateGraph(State)
+              builder.add_node("node_1", call_subgraph)
+              builder.add_edge(START, "node_1")
+              graph = builder.compile()
+
+      
+       b) Use subgraph as a node : 
+       ``````````````````````````````
+       builder = StateGraph(State)
+       builder.add_node("node_1", node_1)
+       builder..add_node('subgraph_node', subgraph_builder.complie())
+
+       builder.add_edge(START, "node_1")
+       builder.add_edge( "node_1", 'subgraph_node')
+       graph = builder.compile()
