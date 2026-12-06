@@ -16,10 +16,10 @@ Cost Effective : No need to fine tune the model everytime with updated infiormat
 Domain Specific : work with private data . like HR policyies, medical record, legal docs, customer support policies
 
 #RAG PROCESS END TO END  : 
-    Offline Phase : 
+    Offline Phase / Ingestion : 
         - Load the document.
-        - Splitter convert it into chunks. Each chunks converts to embedding with a model.
-        - organize the embeddings with the help of indexing.
+        - Splitter convert it into chunks. Each chunks converts to embedding(embedding vector) with a model.
+        - organize the embeddings with the help of indexing.(Most of the time it is not required)
         - Stores the organize embedding into Vector Database
     
     Online Phase : 
@@ -52,7 +52,7 @@ There are multiple RAG strategy :
     
     #Embeddings : 
         convert the chunks into embeddings.
-        - always use same "Embedding Model" When we convert the the document and questions into embeddings .
+        - always use same "Embedding Model" When we convert the the document and questions into embeddings (embedding vector) .
         - This enables semantic serach
         Embedding Models: https://docs.langchain.com/oss/python/integrations/text_embedding
     #indexing : 
