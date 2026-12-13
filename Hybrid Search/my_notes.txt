@@ -1,0 +1,43 @@
+There are 3 things here before move to Hybrid search 
+1) (i) Dense vectors    (ii) Sparse Vectors    -->  build vectors / Embeddings 
+2) Store these embeddings into the Vector store
+3) (i) Dense Search / Semantic Search   (ii) Sparse Search / Lexical Search
+
+
+# Dense Vectors : 
+--------------------
+- Used in "semantic search" to find conceptually similar results.
+- It provide some score to the available chunks  based cosine-similarity on the dimension(with Dimension 128, 512, 1024 )
+
+-Dense model is use to convert the text / documents into dense vectors / dense embeddings.
+
+# Sparse Vectors : 
+---------------------
+- Used in "lexical search" which uses find exact keyword matches. If no exact word no retrival .
+- Sparse vector uses SPLADE (Sparse Lexical with Term Expansion) .
+- For exact words it uses the same ,
+  term expension helps to identify the relative revelvant / different words from the vocabulary (handle by models automatically which were trained with ML)
+    then all the exact and revelvant words use to build sparse vectors / sparse embeddings.
+
+- It use TF-IDF alogrithm to provide weight to each word based on its frequency and importance .
+
+
+- Sparse model is use to prepare sparse vectors / sparse embeddings.
+
+- sparse vectors stored and  indexed using an "inverted index".
+    which map the each words with list of documents and their weightage.
+
+- FastEmbed library help to build Sparse vectors with built in SPLADE.
+
+
+#DENSE SEARCH / SEMANTIC SEARCH : 
+===================================
+- Based on the query it retrive the information from the Dense Vector to find the conceptually similar results.
+
+
+# SPARSE SEARCH / LEXICAL SEARCH : 
+=======================================
+- Based on the query it retrive the information from the Sparse Vectors . 
+    It used exact word matching to retrive information, if the eact word not present then  
+    it fails to retrive. Thats why SPLADE comes into picture to bridge the gap with semantic understanding.
+- sparse searrch uses BM25 algorithm .

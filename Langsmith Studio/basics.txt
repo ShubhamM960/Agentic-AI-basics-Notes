@@ -1,13 +1,29 @@
 ####What is Langsmith ? 
 Ans : 
-- Integrated Development Environment (IDE) for LangGraph applications.
+- LangSmith is a developer platform built by LangChain that helps you OBSERVABILITY(DEBUG, TRACE) EVALUATE, and 
+MONITOR LLM applications.
 - Uses the API as its back-end, allowing real-time testing and exploration of graphs.
 - It helps  to trace the activity in the UI of Langsmith Studio website . like we can view and test the agents and can debug the steps that it executes. 
 - It is like Agentforce DX (AFDX) .
 
 - We can use langchain agent and langgraph agent both for langsmith to track accessibility and trace .
 
+- Whether you are building chatbots, AI agents, or RAG (Retrieval-Augmented Generation) pipelines,
+LangSmith gives you full visibility into every step of your LLM application's execution.
 
+===============================================================================================
+🔍  Observability --> Tracing and Debugging :
+- See every LLM, Tool call with exact prompts, responses, token count and latency. 
+- This helps to Find and fix issues quickly.
+📡  Monitoring :
+Monitor performance in real time - track costs, latency, and error rates once your app is live.
+📊  Evaluation :
+- Create datasets and run evaluations to measure how well your application performs over time.
+- After every change made in agent like change the prompts, swap with a new model, top_k(for RAG) , add extra tools 
+then run Evaluation .
+🤝  Collaboration :
+Share traces, annotate outputs, and review results together for high-quality AI applications.
+==================================================================================================
 
 #### How to initialise Langsmith Studio?
 Ans : 
@@ -19,7 +35,7 @@ Ans :
         2. Setup ".env" with below values  : 
         ````````````````````````````````````````
         LANGSMITH_TRACING="true" or "false"
-        LANGSMITH_API_KEY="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" #https://smith.langchain.com/o/babda391-639a-47ee-af20-bc6ea6ec1744/settings/apikeys --> ssm3123@gmail.com
+        LANGSMITH_API_KEY="XXXXXXXXXXXXXX" #https://smith.langchain.com/o/babda391-639a-47ee-af20-bc6ea6ec1744/settings/apikeys --> ssm3123@gmail.com
         LANGSMITH_PROJECT="langchain-academy"
 
         3. Setup 'Studio' : 
@@ -46,7 +62,7 @@ https://academy.langchain.com/courses/take/intro-to-langgraph/lessons/58238461-l
 ===============================
 --> for code follow :LangGraph/module-1/studio/agent.py 
 --> set the below in .env file : -->  langsmith apikey, openaiapikey, LANGSMITH_TRACING = "true" ,LANGSMITH_PROJECT 
-- use the below in python import statement for tracing :
+- use the below in python import statement for tracing if gives any authentication error in mainly office laptops:
 import truststore
 truststore.inject_into_ssl() 
 
