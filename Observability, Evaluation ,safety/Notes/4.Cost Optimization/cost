@@ -1,0 +1,77 @@
+Query cost --> i/p cost + o/p cost
+
+	Model			i/p price      o/p price
+	-----			---------		---------- 
+  gpt-4o mini		$0.15/1M          $0.60/1M  
+	gpt 4.0			$2.5/1M          $10/1M 
+ claude sonnet		$3/1M            $15/1M  
+ claude opus		$15 / 1M         $75/1M
+
+
+for model : Gpt-4.0 mini 
+------------------------------
+i/p cost = i/p token * 0.15 / 10,00,000         
+o/p cost = o/p token * 0.60 / 10,00,000
+
+
+example : 
+===============
+Call 1: SUPERVISOR (classify intent)
+  ┌─ System prompt:  ~90 tokens (input)
+  ├─ User query:     ~10 tokens (input)
+  └─ Response:       ~3 tokens (output) → "policy"
+  Total: ~100 input + ~3 output
+
+Call 2: POLICY AGENT (RAG generation)
+  ┌─ System prompt:  ~120 tokens (input)
+  ├─ Retrieved docs: ~600-1,200 tokens (input) ← THIS IS THE BIG ONE
+  ├─ User query:     ~10 tokens (input)
+  └─ Response:       ~50-150 tokens (output)
+  Total: ~730-1,330 input + ~50-150 output
+
+GRAND TOTAL: ~830-1,430 input + ~53-153 output
+COST: ~$0.0002 - $0.0003 (GPT-4o-mini)
+
+=========================================================================================
+- Run the multiple queries 
+- record the token, cost 
+- calculate the avg token and cost per query
+
+=========================================================================================
+before/After methodology : 
+--------------------------
+- run evaluation for the queries and record the cost and token and quality score
+- Change one parameter at a time(prompt, top_k, chunk size)
+- Run the evaluation for the queries with updated parameters and record the cost and token and quality score
+- Compare the everything side by side (showing before vs after)
+
+- Must verify the quality after every change because if the quality dropped then cost saving does not worth.
+
+- If any metric dropped significantly → revert the optimization
+- If quality is maintained → keep the savings
+=============================================================================================
+
+Optimization techniques :
+-------------------------
+- Reduce Retrieval Context : Reduce top_k(for RAG), reduce chunk size, compress the context
+- model routing : when to use cheaper model and when to use higher model
+- Caching : Prompt caching ( bill at 10%), cache the commonly asked queries and answer and provide answer from the cache response which is NO LLM COST (100% cost saving) and 15-60% based on the query diversity and 
+- Batch API :
+    ~ 50% discount on the input and output price . But gets the result with in 24hrs, not in real time.
+    ~ Also we run the queries in batches for each batch we use the system prompt only once, so it also reduce the input cost for each batch.
+        e.g.: 1000 queries ==>
+        Normal API : 1000 * system prompt * query
+        Batch API :  50 queries in each batch ==> 20 batches 
+                    i.e.: ( system prompt * (50 queries) ) * 20
+                
+================================================================================================
+
+FULL PROCESS of GUARDRAILS,  OBSERVATION , EVALUATION , COST OPTIMIZATION :
+-----------------------------------------------------------------------------
+- Customer query --> input guardrails
+- Query move to agent --> Request format, LLM call , tool calls, provide response (Every steps start to end gets store in Langsmith i.e.- Observation)
+- Response passes through Output guardrails i.e.- Guardrail AI , Persidio
+- Provide response to customer 
+
+- After agent pipeline has been completed run the evaluation to check the quality score
+- Then try for the cost optimization , quality should be maintained and query cost and token uses gets reduced. 

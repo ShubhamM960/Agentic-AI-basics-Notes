@@ -1,0 +1,54 @@
+📊  Evaluation :
+- Create datasets and run evaluations to measure how well your application performs over time.
+- Evaluation is to measure the Quality of the agent i.e.- Routing, Correctness, Faithfullness, MRR .
+- Observe the result and make changes accordingly like change the prompts, swap with a new model,chunk size, top_k(for RAG) , add extra tools then run Evaluation .
+
+===================================================================================
+
+- Langsmith don't evaluate anything by its own .We run Evaluation by using "evaluate()" of Langsmith library. And Langsmith Records everything.
+  ~ We have to create Dataset for evaluation locally by human / AI. --> then create Langsmith Dataset ( i.e. client.create_dataset(dataset_name = , description = ) )
+  ~ load examples in Langsmith dataset. 
+    i.e. client.create_example(input = , output = , dataset_id = )
+    (goto Langsmith account -> Evaluation -> Examples)
+
+
+- Dataset requires 2 parameters:-
+    i)  input  : query given to the agent to generate the output
+    ii) output : Store  Expected output of the query ,
+                It helps to generate evaluation matrix using generated outputs vs expected outputs.
+Reference :  Week 8 --> live class slide --> open github link --> module_b_evaluation --> eval_dataset.py --> _ensure_dataset() 
+            Dec 12th video , 2:15:00
+
+===================================================================================
+##STEP BY STEP EXECUTION :
+- First create a Langsmith Dataset.
+- run "evaluate()" with a set of parameters and variables i.e.: 
+      ~ function to invoke graph, 
+      ~ dataset name, 
+      ~ list of evaluation we want to perform,
+      ~ number of repitations etc. 
+- Observe the result in Langsmith → Datasets & Experiments → DATASET_NAME
+- then change one parameter at a time (prompts, change model,chunk size, top_k) and run the "evaluate()" again to see the updated results . This process is called "Hill Climbing Loop".
+
+    OBSERVE --> Curate(Add dataset) --> Evaluate --> Find Root cause of the issues(what went wrong) --> Fix (one variables at a time) --> Re-Evaluate
+
+=========================================================================================
+1. LangSmith → Datasets & Experiments → DATASET_NAME
+2. On the Experiments tab, check the boxes next to both Evaluations.
+3. In this page we can see the compare values(Evaluators result, token used, latency etc ) of all the run evaluations.
+4. We can also click on any evaluation --> then click on any example to see the all the steps it went through i.e.- traces of each input examples
+
+============================================================================================
+Types of Evalution and its defination : 
+````````````````````````````````````````
+
+FAITHFULLNESS : Is the answer grounded in the retrieved context?
+
+CORRECTNESS : Compare AI's answer to the expected answer
+
+MRR : How quickly does the retriever fetch the correct document as per the exepected relevant document 
+
+DeepEval : open-source evaluation framework that's pytest-native — you can run evaluations as unit tests in CI/CD.
+
+G-Eval : G-Eval lets you define evaluation criteria in natural language. 
+        and The LLM scores based on your description. 

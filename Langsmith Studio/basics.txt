@@ -6,21 +6,13 @@ MONITOR LLM applications.
 - It helps  to trace the activity in the UI of Langsmith Studio website . like we can view and test the agents and can debug the steps that it executes. 
 - It is like Agentforce DX (AFDX) .
 
-- We can use langchain agent and langgraph agent both for langsmith to track accessibility and trace .
+- We can use langchain and langgraph or agent from any framework with langsmith to track accessibility and trace .
 
 - Whether you are building chatbots, AI agents, or RAG (Retrieval-Augmented Generation) pipelines,
 LangSmith gives you full visibility into every step of your LLM application's execution.
 
 ===============================================================================================
-🔍  Observability --> Tracing and Debugging :
-- See every LLM, Tool call with exact prompts, responses, token count and latency. 
-- This helps to Find and fix issues quickly.
-📡  Monitoring :
-Monitor performance in real time - track costs, latency, and error rates once your app is live.
-📊  Evaluation :
-- Create datasets and run evaluations to measure how well your application performs over time.
-- After every change made in agent like change the prompts, swap with a new model, top_k(for RAG) , add extra tools 
-then run Evaluation .
+
 🤝  Collaboration :
 Share traces, annotate outputs, and review results together for high-quality AI applications.
 ==================================================================================================

@@ -1,0 +1,92 @@
+Why Observability is required ? 
+	- No visibility of when and which order steps executed and which stpes failed.
+    - Without them, debugging means guessing and hoping. 
+    - Silent Failure : 
+        Agents chain LLM calls, tool invocations, and branching decisions. 
+        When something goes wrong, the failure is often silent — the agent returns a plausible-sounding but wrong answer.
+    -  Multi-agent Amplification : 
+       ~ supervisor route to the WRONG agent.
+       ~ Retriever embeds poorly.
+       ~ Vector search / retriver returns from the wrong docs.
+       ~ retriever return the RIGHT documents but rank them poorly.
+       ~ LLM HALLUCINATE despite having the correct context.
+       ~ LLM get CONFUSED by too much context, truncate key info
+       ~ 
+    
+    ## With Observability, we can click into a trace - find the failed ‘step’, see Logs to identify the error reason, and push a fix in minutes .
+
+🔍  Observability --> Tracing and Debugging :
+``````````````````````````````````````````````````
+- Traces :  tracking agent workflows  start to finish, recording every step in sequence. 
+- See every execution, LLM, Tool call with exact prompts, responses, token count and latency. 
+- This helps to Find and fix issues quickly.
+
+
+LANGSMITH : 
+==================
+- LANGSMITH is a well known Observability platform .
+- It helps with OBSERVABILITY(DEBUG, TRACE), MONITOR and EVALUATE  LLM applications.
+- LangSmith gives you full visibility into every executed step of your LLM application's ( with any framework).
+    ~ everything with Langchain and langgraph autotraced with environment variable in langsmith.
+    ~ For client OpenAI / Anthropic , use e.g.: wrap_openai(OpenAI()). 
+    ~ For arbitrary code like python tools/functions, MCP call ==> use "@traceable" decorator to track it in langsmith.
+
+
+##Tagging. Filtering , Sampling : 
+===================================
+- Why tagging and filtering are being used ? 
+Ans : We will get tons of traces / information available in the Langsmith since the development has started .
+      So sometime it is difficult to find the trace that we want like which one is from Production and which one is from development orgs.
+        To filterout those records tags and metadata comes into picture.
+        We just simply go to Langsmith and use tag / metadata --> select the available tagged / metadata name .
+
+~ Tagging : (in  'tag' keyword we can store anything inside a list and in langsmith we can directly filter it out )
+-----------------
+    result = graph.invoke(
+        {"query": query, "intent": "", "response": "", "context": "", "retrieved_sources": []},
+        config={"tags": ["agent-type:{tag_name}, "version:v2", "experiment:prompt-tuning"]}
+    )
+
+~ Filtering : 
+-------------
+- Use 'metadata'
+
+    result = graph.invoke(
+        {"query": query, "intent": "", "response": "", "context": "", "retrieved_sources": []},
+        config={
+            "tags": ["agent-type:{tag_name}, "version:v2", "experiment:prompt-tuning"],
+            "metadata": {"model": "gpt-4o-mini", "chunk_size": 1000, "k": 5}
+        }
+    )
+
+
+- Steps to filter in Langsmith : 
+    ~ Login to Langsmith.
+    ~ We can see all the traces .
+    ~ to filter : Select tag / metadata --> Select  <tag name> / <metadata name>
+    ~ We will get the filtered data from Langsmith.
+
+
+
+====================
+Debugging Workflow : 
+====================
+Open Traces in Langsmith ==> Check the supervisior input and ouput ==> Check the retriver i/p and o/p ==>
+    LLM input and results
+
+
+
+
+========================
+# Setup Langsmith: 
+========================
+1. Setup Virtual environment 
+
+2. Setup ".env" with below values  : 
+````````````````````````````````````````
+    LANGSMITH_TRACING_V2="true" or "false" or (LANGSMITH_TRACING =  'true' or 'false')
+    LANGSMITH_API_KEY="XXXXXXXXXXXXXX" #https://smith.langchain.com/o/babda391-639a-47ee-af20-bc6ea6ec1744/settings/apikeys --> ssm3123@gmail.com
+    LANGSMITH_PROJECT="ENTER-your-Project-name"
+
+3. Run your agent
+4. 
