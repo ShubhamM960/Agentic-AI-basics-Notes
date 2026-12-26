@@ -1,0 +1,26 @@
+Steps : 
+----------
+- Initialize the model( AutoModelForCausalLM.from_pretrained() ) 
+- Load the tokenizer( AutoTokenizer )
+- create a method to convert the message to model understandable format and generate response as per the model . ( tokenizer.apply_chat_template and model.generate )
+- Create training and evaluation datasets.
+- Before : Run the test queries with Base model. Record the responses
+
+- Create examples with system / user / assistant format , convert the original message to the above format using LLM .
+- LoRA Config -> here we provide information about rank, alpha, lora_dropout, target modules (using "LoraConfig" ).
+
+- Training(Build LoRA Adopter) : 
+    ~ SFTConfig
+    ~ SFTTrainer = Trainer + chat formatting + QLoRA integration
+- AFter fine tune / train the model(Adopter is ready) save it in the local (or drive path.)
+
+-  fine tune model = Base model + Adopter
+
+- Run the test queries with Finetune model. Record the responses .
+
+- Compare the before and After .
+
+- Deploy following into Hugging face :
+    ~ push only adopter  ( not the entire model)  to Hugging face  with 'push_to_hub(HF_REPO_ID, private=True)'.
+    ~ deploy Tokenizer used with the model to hugging face with 'push_to_hub(HF_REPO_ID, private=True)'.
+    

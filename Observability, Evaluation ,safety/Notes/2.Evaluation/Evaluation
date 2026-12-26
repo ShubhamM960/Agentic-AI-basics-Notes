@@ -9,7 +9,7 @@
   ~ We have to create Dataset for evaluation locally by human / AI. --> then create Langsmith Dataset ( i.e. client.create_dataset(dataset_name = , description = ) )
   ~ load examples in Langsmith dataset. 
     i.e. client.create_example(input = , output = , dataset_id = )
-    (goto Langsmith account -> Evaluation -> Examples)
+    (goto Langsmith account -> Dataset & Experiment -> Examples)
 
 
 - Dataset requires 2 parameters:-
@@ -23,20 +23,21 @@ Reference :  Week 8 --> live class slide --> open github link --> module_b_evalu
 ##STEP BY STEP EXECUTION :
 - First create a Langsmith Dataset.
 - run "evaluate()" with a set of parameters and variables i.e.: 
-      ~ function to invoke graph, 
+      ~ function to invoke graph / agent / LLM model, 
       ~ dataset name, 
       ~ list of evaluation we want to perform,
+      ~ Experiment name
       ~ number of repitations etc. 
-- Observe the result in Langsmith → Datasets & Experiments → DATASET_NAME
+- Observe the result in Langsmith → Datasets & Experiments → Experiments -> we can get the visuals of Evaluation type -> Below we get the "experiment name"(s) 
 - then change one parameter at a time (prompts, change model,chunk size, top_k) and run the "evaluate()" again to see the updated results . This process is called "Hill Climbing Loop".
 
     OBSERVE --> Curate(Add dataset) --> Evaluate --> Find Root cause of the issues(what went wrong) --> Fix (one variables at a time) --> Re-Evaluate
 
 =========================================================================================
-1. LangSmith → Datasets & Experiments → DATASET_NAME
-2. On the Experiments tab, check the boxes next to both Evaluations.
+1. LangSmith → Datasets & Experiments → Experiments
+2. click on the Experiments tab (check these options are available in the top and middle)
 3. In this page we can see the compare values(Evaluators result, token used, latency etc ) of all the run evaluations.
-4. We can also click on any evaluation --> then click on any example to see the all the steps it went through i.e.- traces of each input examples
+4. We can also click on any Experiment name --> then click on any example to see the all the steps it went through i.e.- traces of each input examples
 
 ============================================================================================
 Types of Evalution and its defination : 
