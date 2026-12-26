@@ -1,0 +1,58 @@
+After model fine tuned properly , next step it to deploy the model in hugging face - so that anyone can use the model from the link .
+
+Deploy in the following way :
+----------------------------- 
+- Deploy following into Hugging face :
+    ~ Push Only Adopter  ( not the entire model)to Hugging face  with 'push_to_hub(HF_REPO_ID, private=True)'.
+    ~ Deploy Tokenizer used with the model to hugging face with 'push_to_hub(HF_REPO_ID, private=True)'
+    ~ To deploy the base model + adopter both , first build the fine tune model , merge it(follow module 3 notes for merge code) and then push to hugging face .
+
+* Load the fine tuned model(i.e. - Adopter) from HuggingFace Hub → Run inference → Export results 
+====================================================================================
+
+Deployment Pipeline : 
+```````````````````````
+Module 2: Train → Save adapter locally → Push adopter to HF Hub
+                                              │
+                                              ▼
+Module 3: Load Adopter from HF Hub → Run inference → Export results for evaluations
+                                              │
+                                              ▼
+Module 4: Load results → Create LangSmith dataset → Evaluate
+================================================================================
+
+HuggingFace Inference API : 
+------------------------------
+
+client = InferenceClient(model=ENDPOINT_URL, token=HF_TOKEN)
+response = client.text_generation(prompt, max_new_tokens=256,
+                                        temperature=0.7)
+  Types : 
+  ````````
+    * FREE INFERENCE API:
+    Rate limit:    ~30 requests/minute (varies by model)
+    Model support: Not all models are available
+    Adapters:      Cannot apply custom LoRA adapters on free API
+
+    ✅ Good for: Quick testing, demos, small-scale evaluation
+
+    * INFERENCE ENDPOINTS (paid):
+    Dedicated GPU: Your own instance (no queuing)
+    Custom models:  merged your adapter into base model anfd Deploy.
+    Scaling:       Auto-scale based on traffic
+    Cost:          ~$0.60/hour for T4, ~$3.00/hour for A10G
+
+    ✅ Good for: Production deployment, custom models, high-volume
+    
+     
+- Since Free tier does not support custom LoRA Adopters , in this case we have to deploy our full fine tune mode i.e.- Inference Endpoint(Paid version) .
+- Build Fine tune model(build model + Adopters), merge it , deploy it .
+- Go to huggingface.co/inference-endpoints --> follow the steps in the notes(follow module 3 notes for merge code) -->  create your Inference Endpoint
+
+=========================================================================
+
+--------------------------------------------------------
+|                                                      |
+|  FOLLOW THE NOTES OF THIS MODULE FOR BETTER CLARITY. |
+|           AND DURING REVISION                        |
+--------------------------------------------------------

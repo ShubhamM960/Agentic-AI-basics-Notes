@@ -1,0 +1,163 @@
+What to check before go for fine tuning ?
+Ans : 
+- Base model not able to follow the system prompt and not able to provide response in desired format or requried information even though model has better domain understanding . 
+
+- Do not directly jump for fine tuning, as fine tuning is expensive , irreplaceable and repetative process .
+Golden rule :
+    Prompt Engineering → RAG → Fine-Tuning. Try in this order.
+
+    ~ Prompt Engineering : 
+        - Try with multiple version of the prompt, even after so many try quality is good but model not following the tone and format.
+        - 80% problems solves here.
+    ~ RAG : Try to use RAG .
+    ~ Fine-tuning : if RAG also not able to solves the problem then next approach is FINE - TUNING .
+
+- Before move to Fine-tuning follow the below steps
+    * Make sure that your base model has trained / have idea on the domain.
+    * as we are not going to train the model with new domain, we are just going to add information on the top of that with in the same domain.
+================================================================
+--> When to use  Prompt Engineering / RAG / Fine-Tuning ?
+Ans : Week 9_Fine tuining PDF -> slide 16, 17, 18
+      Dec 20th class --> 22:00
+======================================================================
+
+==> How LoRA works ?
+Ans : 
+• Each model is built from a combination of distinct modules, where every module serves a specific function or property.
+• Within each module, multiple layers with identical configurations are stacked sequentially one after another.
+• Instead of retraining the entire model, we fine-tune only specific modules or  multiple modules.
+• Adapter Layers: During fine-tuning, the original weights of these modules remain completely unchanged (i.e. - frozen weights), we add trainable "adopter layers (containing new parameters)" -  in parallel - to the existing modules.
+
+• These Adopter layers add some changes / adoptation on the base model output , to satisfy your need .
+
+(   Base model decides built-in modules and layers required in it. And We decide the  adopter layers and its rank and plug it with the modules for fine tuning.  )
+
+• input passes simultaneously through both the frozen original weights and the parallel adapter layers. Each path generates its own output, and these two outputs are then combined (added together) to produce the final result.
+
+• Adopter layer has divided into 2 matrices . Matrix has been provided a RANK i.e.- number of parameters we needs to train 
+        ( rank : means how much brains/paramters we want to train these models. )
+   ~ always starts with smaller rank , check the output then keep on increase rank if needs more fine tuning till it meets your expected strucrure and style and format.
+
+
+e.g.: expected result is m*n and rank = r
+      so adopter layer martices dimension would be m*r and r*n respectively.
+      So resultant answer from adopter layer martices would be m*n .
+
+• Each modules can have its own adopter layer (marticies). 
+   Like Module_1 has its adopter layer, module_2 has its adopter layer etc..
+   And it flows from Module_1 + Adopter layer -->  module_2 + Adopter layer --> ..... module_n in respectively.
+========================================================================
+==> MODULES and LAYES in LoRA : 
+`````````````````````````````````
+Modules : 
+------------
+- 7 modules in Qwen 1.5B .
+
+ATTENTION (how the model focuses on different parts of the input):
+    q_proj  → "query" — what am I looking for?
+    k_proj  → "key"   — what do I contain?
+    v_proj  → "value" — what information do I carry?
+    o_proj  → "output" — combine the attention results
+
+MLP (how the model processes information):
+    gate_proj → controls information flow
+    up_proj   → expands representation
+    down_proj → compresses back down
+
+
+LAYERS : Qwen 1.5B model contains 28 layers in each modules.
+
+
+========================================================================
+PEFT (Parameter Efficient Fine Tuning) : 
+``````````````````````````````````````````````
+Methods are :
+1) LoRA : Parallel low rank A x B martices .(It uses --> float16 : 2bytes/params)
+2) QLoRA (Quantization LoRA) :  Quantization with 4-bit NF4 (0.5 bytes / params) +  LoRA
+
+==========================================================================
+Create Custom dataset for fine tuning: 
+````````````````````````````````````````````
+4 approches : 
+    1) Synthetic : 
+        - Generate data set using LLM.
+        - Pseudo code is available in the week 9 slide.
+    2) curated from Docs : 
+        - Existing content (available in hugging face / wikipedia) 
+        - Also make sure these data are correct and clean else clean the data 
+    3) Exepert Annotation : 
+        - Domain expert writes and labeled (Best data set but costly)
+    4) Production logs : 
+        - Capture real queries and curated responses from your already built production system.
+===========================================================================
+
+Train / Eval / Test Splitting:
+``````````````````````````````````````
+Never train and evaluate on the same data.
+
+TYPICAL SPLIT:
+  Training:   80-90% of data  → model learns from this.
+  Evaluation:  5-10% of data  → used during training to track loss.
+  Test:    5-10% of data  → held out completely, used ONLY for final eval .
+
+
+===========================================================================
+Dataset Checklist : 
+-------------------
+✅ FORMAT
+   □ Every example has system/user/assistant messages.
+   □ No empty or whitespace-only fields.
+   □ No truncated answers (check for "..." at end).
+   □ Chat template applies correctly (test with tokenizer).
+
+✅ CONTENT QUALITY
+   □ Answers are factually accurate (spot-check 20-30 randomly)
+   □ Answers have appropriate length (not too terse, not rambling)
+   □ No toxic, biased, avoid Boilerplate sign-offs or harmful content
+   □ Medical disclaimers present where appropriate
+   □ Dataset quality matters over quantity
+
+✅ DIVERSITY
+   □ Covers target topic breadth (not all diabetes, not all cardiology)
+   □ Mix of question types (symptoms, treatments, mechanisms, comparisons)
+   □ Varying complexity (simple patient questions to detailed clinical queries)
+   □ No single question repeated more than 2-3 times in different phrasings
+
+✅ DISTRIBUTION
+   □ Train and eval sets have similar topic distributions
+   □ No data leakage (eval examples not in train set)
+   □ Benchmark prompts not present in training data
+
+
+===========================================================================
+
+Chat Template Formatting : 
+``````````````````````````````````
+- Modern LLMs expect specific chat formats.
+- So we need to get the data from the dataset and convert it to chat format for LLMs.
+
+- Each provider model accept the messages in different format
+e.g.: OpenAI 
+    [
+{"role": "system","content": "SYSTEM_PROMPT"}, 
+{"role": "user", "content": "patient question"}, 
+{"role": "assistant", "content": "doctor response"}
+]
+
+--> to convert one provider message structure to another provider model structure use "apply_chat_template()" .
+
+--> for every example of the dataset chat format must contains the 'SYSTEM_PROMPT'.
+    The model learns to ASSOCIATE this system prompt with DOMAIN-quality responses.
+    At inference time, we use the SAME system prompt → model activates the
+    "assistant" behavior it learned during training.
+===========================================================================
+
+Before / After Methodology : 
+````````````````````````````````
+    THE FIXED BENCHMARK APPROACH:
+        ~ Define 10 questions BEFORE training.
+        ~ Run them on the base model. Record outputs.
+        ~ Train the model.
+        ~ Run the SAME 10 questions. Record outputs.
+        ~Compare side by side.
+        ~ Reproducible. Comparable. Objective.
